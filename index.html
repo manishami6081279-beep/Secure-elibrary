@@ -1,0 +1,781 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>🛡️ Secure AI E-Library 2.0</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Exo+2:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- 3D Background Elements -->
+<div class="floating-shapes">
+  <div class="shape"></div>
+  <div class="shape"></div>
+  <div class="shape"></div>
+  <div class="shape"></div>
+</div>
+
+<!-- Login/Signup Container -->
+<div id="auth-container">
+  <div class="auth-card">
+    <div class="auth-header">
+      <div class="enhanced-logo">
+        <div class="logo-glow"></div>
+        <div class="logo-icon">🧠📚</div>
+      </div>
+      <h1>Secure AI E-Library</h1>
+      <p>Advanced document protection with AI intelligence</p>
+    </div>
+    
+    <!-- Login Form -->
+    <div id="login-form" class="auth-form">
+      <div class="form-group">
+        <label for="login-email">Email or Mobile</label>
+        <input type="text" id="login-email" placeholder="Enter your email or mobile number">
+      </div>
+      
+      <div class="form-group">
+        <label for="login-password">Password</label>
+        <input type="password" id="login-password" placeholder="Enter your password">
+      </div>
+      
+      <button onclick="loginUser()"><i class="fas fa-sign-in-alt"></i> Login</button>
+      
+      <div class="facial-recognition">
+        <h3><i class="fas fa-camera"></i> Facial Recognition</h3>
+        <video id="faceVideo" autoplay muted></video>
+        <div class="face-capture">
+          <button class="face-btn" onclick="startFaceRecognition()"><i class="fas fa-play"></i> Start Camera</button>
+          <button class="face-btn" onclick="captureFace()"><i class="fas fa-camera"></i> Capture & Login</button>
+        </div>
+      </div>
+      
+      <div class="toggle-auth">
+        <p>Don't have an account? <a href="#" onclick="toggleAuth('signup')">Sign Up</a></p>
+        <p><a href="#" onclick="toggleAuth('forgot')">Forgot Password?</a></p>
+      </div>
+    </div>
+    
+    <!-- Signup Form -->
+    <div id="signup-form" class="auth-form" style="display: none;">
+      <div class="form-group">
+        <label for="signup-name">Full Name</label>
+        <input type="text" id="signup-name" placeholder="Enter your full name">
+      </div>
+      
+      <div class="form-group">
+        <label for="signup-email">Email</label>
+        <input type="email" id="signup-email" placeholder="Enter your email">
+      </div>
+      
+      <div class="form-group">
+        <label for="signup-mobile">Mobile Number</label>
+        <input type="tel" id="signup-mobile" placeholder="Enter your mobile number">
+      </div>
+      
+      <div class="form-group">
+        <label for="signup-password">Password</label>
+        <input type="password" id="signup-password" placeholder="Create a strong password">
+      </div>
+      
+      <div class="form-group">
+        <label for="signup-confirm">Confirm Password</label>
+        <input type="password" id="signup-confirm" placeholder="Confirm your password">
+      </div>
+      
+      <button onclick="signupUser()"><i class="fas fa-user-plus"></i> Sign Up</button>
+      
+      <div class="toggle-auth">
+        <p>Already have an account? <a href="#" onclick="toggleAuth('login')">Login</a></p>
+      </div>
+    </div>
+    
+    <!-- Forgot Password Form -->
+    <div id="forgot-form" class="auth-form" style="display: none;">
+      <div class="form-group">
+        <label for="forgot-mobile">Mobile Number</label>
+        <input type="tel" id="forgot-mobile" placeholder="Enter your registered mobile number">
+      </div>
+      
+      <button onclick="sendOTP()"><i class="fas fa-sms"></i> Send OTP</button>
+      
+      <div id="otp-section" style="display: none;">
+        <div class="form-group">
+          <label for="otp-code">Enter OTP</label>
+          <div class="otp-container">
+            <input type="text" class="otp-input" maxlength="1" oninput="moveToNext(this, 1)">
+            <input type="text" class="otp-input" maxlength="1" oninput="moveToNext(this, 2)">
+            <input type="text" class="otp-input" maxlength="1" oninput="moveToNext(this, 3)">
+            <input type="text" class="otp-input" maxlength="1" oninput="moveToNext(this, 4)">
+            <input type="text" class="otp-input" maxlength="1" oninput="moveToNext(this, 5)">
+            <input type="text" class="otp-input" maxlength="1" oninput="moveToNext(this, 6)">
+          </div>
+        </div>
+        
+        <div class="form-group">
+          <label for="new-password">New Password</label>
+          <input type="password" id="new-password" placeholder="Enter new password">
+        </div>
+        
+        <button onclick="resetPassword()"><i class="fas fa-key"></i> Reset Password</button>
+      </div>
+      
+      <div class="toggle-auth">
+        <p>Remember your password? <a href="#" onclick="toggleAuth('login')">Login</a></p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Main App (Hidden until login) -->
+<div id="main-app" style="display: none;">
+  <header>
+    <h1><span class="enhanced-logo"><span class="logo-icon">🧠📚</span></span> Secure AI E-Library 2.0</h1>
+    <nav>
+      <a onclick="navigate('dashboard')"><i class="fas fa-home"></i> Dashboard</a>
+      <a onclick="navigate('encrypt')"><i class="fas fa-lock"></i> Encrypt PDF</a>
+      <a onclick="navigate('decrypt')"><i class="fas fa-unlock"></i> Decrypt PDF</a>
+      <a onclick="navigate('library')"><i class="fas fa-book"></i> Library</a>
+      <a onclick="navigate('ai-tools')"><i class="fas fa-robot"></i> AI Tools</a>
+      <div class="user-info">
+        <div class="avatar" onclick="navigate('profile')">
+          <i class="fas fa-user"></i>
+        </div>
+        <a onclick="logout()"><i class="fas fa-sign-out-alt"></i> Logout</a>
+      </div>
+    </nav>
+    <div id="datetime"></div>
+  </header>
+
+  <main>
+    <!-- Dashboard Section -->
+    <section id="dashboard" class="active card">
+      <h2>AI Library Dashboard</h2>
+      <p>Welcome to your personalized AI-powered library dashboard. Here's an overview of your resources and activities.</p>
+      
+      <div class="dashboard-grid">
+        <div class="dashboard-card" onclick="navigate('encrypt')">
+          <i class="fas fa-lock"></i>
+          <h3>Secure Encryption</h3>
+          <p>Protect your documents with military-grade encryption</p>
+        </div>
+        <div class="dashboard-card" onclick="navigate('decrypt')">
+          <i class="fas fa-unlock"></i>
+          <h3>Quick Access</h3>
+          <p>Instantly decrypt and view your protected files</p>
+        </div>
+        <div class="dashboard-card" onclick="navigate('library')">
+          <i class="fas fa-book-open"></i>
+          <h3>Smart Library</h3>
+          <p>AI-organized collection of your documents</p>
+        </div>
+        <div class="dashboard-card" onclick="navigate('ai-tools')">
+          <i class="fas fa-robot"></i>
+          <h3>AI Assistant</h3>
+          <p>Get insights from your documents with AI</p>
+        </div>
+      </div>
+      
+      <div class="ai-section" style="margin-top: 30px;">
+        <h3><i class="fas fa-chart-line"></i> Usage Analytics</h3>
+        <p>Documents encrypted: <strong id="encryptedCount">0</strong></p>
+        <div class="progress-bar">
+          <div class="progress" id="storageProgress"></div>
+        </div>
+        <p style="text-align: right; font-size: 0.8rem;">Storage: <span id="storageUsed">0</span>MB / 100MB</p>
+      </div>
+    </section>
+
+    <!-- Encrypt Section -->
+    <section id="encrypt" class="card">
+      <h2>Encrypt PDF <span class="security-badge"><i class="fas fa-shield-alt"></i> AES-256</span></h2>
+      <p>Secure your PDF files with advanced encryption. Add tags for better organization.</p>
+      
+      <div class="file-preview" id="encryptPreview" style="display: none;">
+        <div class="file-icon">
+          <i class="fas fa-file-pdf"></i>
+        </div>
+        <div class="file-info">
+          <h4 id="previewFileName">document.pdf</h4>
+          <p id="previewFileSize">0 KB</p>
+        </div>
+      </div>
+      
+      <input type="file" id="fileInput" accept="application/pdf" onchange="previewFile(this, 'encrypt')"/>
+      <input type="password" id="encryptKey" placeholder="Enter encryption password"/>
+      <input type="text" id="fileTag" placeholder="Enter tags (comma separated)"/>
+      
+      <div class="security-level">
+        <span>Security Level:</span>
+        <div class="security-indicator">
+          <div class="security-fill" id="securityLevel"></div>
+        </div>
+        <span>Strong</span>
+      </div>
+      
+      <button onclick="encryptPDF()"><i class="fas fa-lock"></i> Encrypt & Save</button>
+      <p style="margin-top:10px;font-size:0.9rem;">After encryption, you can share files securely via links or messaging apps.</p>
+    </section>
+
+    <!-- Decrypt Section -->
+    <section id="decrypt" class="card">
+      <h2>Decrypt PDF</h2>
+      <p>Access your encrypted PDF files by providing the correct password.</p>
+      
+      <div class="file-preview" id="decryptPreview" style="display: none;">
+        <div class="file-icon">
+          <i class="fas fa-file-pdf"></i>
+        </div>
+        <div class="file-info">
+          <h4 id="decryptFileName">document.enc</h4>
+          <p id="decryptFileSize">0 KB</p>
+        </div>
+      </div>
+      
+      <input type="file" id="encInput" accept=".enc,application/octet-stream" onchange="previewFile(this, 'decrypt')"/>
+      <input type="password" id="decryptKey" placeholder="Enter decryption password"/>
+      <button onclick="decryptPDF()"><i class="fas fa-unlock"></i> Decrypt & View</button>
+      
+      <div class="ai-thinking" id="decryptThinking">
+        <div class="thinking-dots">
+          <div></div><div></div><div></div><div></div>
+        </div>
+        <p>AI is verifying your credentials and decrypting the file...</p>
+      </div>
+      
+      <iframe id="pdfViewer"></iframe>
+    </section>
+
+    <!-- Library Section -->
+    <section id="library" class="card">
+      <h2>Encrypted Library</h2>
+      <p>Your personal collection of encrypted documents, organized with AI assistance.</p>
+      
+      <div class="ai-section">
+        <h3><i class="fas fa-robot"></i> AI Library Assistant</h3>
+        <p>Ask questions about your library or request organization changes.</p>
+        <div class="chat-container" id="libraryChat">
+          <div class="chat-message ai-message">
+            Hello! I'm your library assistant. I can help you find documents, suggest organization improvements, or answer questions about your collection.
+          </div>
+        </div>
+        <div class="chat-input">
+          <input type="text" id="libraryQuery" placeholder="Ask about your library...">
+          <button onclick="askLibraryAssistant()"><i class="fas fa-paper-plane"></i></button>
+        </div>
+      </div>
+      
+      <input type="text" id="searchLib" placeholder="Search files..." oninput="searchLibrary()"/>
+      <div style="display: flex; gap: 10px; margin-top: 15px;">
+        <button style="width: auto;" onclick="sortLibrary('name')">Sort by Name</button>
+        <button style="width: auto;" onclick="sortLibrary('date')">Sort by Date</button>
+        <button style="width: auto;" onclick="aiOrganizeLibrary()">AI Organize</button>
+      </div>
+      <ul id="libraryList"></ul>
+    </section>
+
+    <!-- AI Tools Section -->
+    <section id="ai-tools" class="card">
+      <h2>AI Tools & Enhancements</h2>
+      <p>Leverage advanced AI to get more value from your documents.</p>
+      
+      <div class="ai-section">
+        <h3><i class="fas fa-robot"></i> AI PDF Summarizer</h3>
+        <p>Upload any decrypted PDF and get a comprehensive summary with key insights.</p>
+        
+        <div class="file-preview" id="aiPreview" style="display: none;">
+          <div class="file-icon">
+            <i class="fas fa-file-pdf"></i>
+          </div>
+          <div class="file-info">
+            <h4 id="aiFileName">document.pdf</h4>
+            <p id="aiFileSize">0 KB</p>
+          </div>
+        </div>
+        
+        <input type="file" id="aiPdf" accept="application/pdf" onchange="previewFile(this, 'ai')"/>
+        <button class="ai-btn" onclick="aiSummarize()"><i class="fas fa-magic"></i> Summarize PDF</button>
+        
+        <div class="ai-thinking" id="summarizeThinking">
+          <div class="thinking-dots">
+            <div></div><div></div><div></div><div></div>
+          </div>
+          <p>AI is analyzing your document and generating a summary...</p>
+        </div>
+        
+        <pre id="aiOutput"></pre>
+      </div>
+      
+      <div class="ai-section">
+        <h3><i class="fas fa-brain"></i> AI Content Analyzer</h3>
+        <p>Get detailed insights about document content, themes, and key concepts.</p>
+        <button class="ai-btn" onclick="aiAnalyzeContent()"><i class="fas fa-chart-bar"></i> Analyze Document</button>
+        <div id="contentAnalysis"></div>
+      </div>
+      
+      <div class="ai-section">
+        <h3><i class="fas fa-project-diagram"></i> AI Concept Mapper</h3>
+        <p>Generate visual concept maps from your document's content.</p>
+        <button class="ai-btn" onclick="aiGenerateConceptMap()"><i class="fas fa-sitemap"></i> Generate Concept Map</button>
+        <div id="conceptMap" style="margin-top: 15px; text-align: center;">
+          <!-- Concept map visualization would go here -->
+          <p>Concept map visualization will appear here after generation.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- User Profile Section -->
+    <section id="profile" class="card">
+      <h2><i class="fas fa-user-cog"></i> User Profile & Settings</h2>
+      
+      <div class="ai-section">
+        <h3><i class="fas fa-user-shield"></i> Security Settings</h3>
+        <div style="display: flex; gap: 15px; margin-top: 15px;">
+          <button style="width: auto;" onclick="enableBiometric()"><i class="fas fa-fingerprint"></i> Enable Biometric Auth</button>
+          <button style="width: auto;" onclick="changeMasterPassword()"><i class="fas fa-key"></i> Change Master Password</button>
+        </div>
+      </div>
+      
+      <div class="ai-section">
+        <h3><i class="fas fa-robot"></i> AI Preferences</h3>
+        <p>Customize how AI interacts with your content and makes suggestions.</p>
+        
+        <div style="margin-top: 15px;">
+          <label>
+            <input type="checkbox" id="aiSuggestions" checked> Enable AI content suggestions
+          </label>
+        </div>
+        
+        <div style="margin-top: 10px;">
+          <label>
+            <input type="checkbox" id="autoCategorization" checked> Enable automatic categorization
+          </label>
+        </div>
+        
+        <div style="margin-top: 10px;">
+          <label>
+            <input type="checkbox" id="learningMode" checked> Allow AI to learn from my usage patterns
+          </label>
+        </div>
+      </div>
+      
+      <div class="ai-section">
+        <h3><i class="fas fa-chart-bar"></i> Usage Statistics</h3>
+        <p>Documents in library: <strong id="profileDocCount">0</strong></p>
+        <p>AI tools used: <strong id="aiToolsUsed">0</strong> times</p>
+        <p>Storage used: <strong id="profileStorageUsed">0</strong>MB / 100MB</p>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div style="display: flex; justify-content: space-between; align-items: center;">
+      <div>© 2025 Secure AI E-Library 2.0</div>
+      <div style="display: flex; gap: 15px;">
+        <a href="#" style="color: #fff; text-decoration: none;"><i class="fas fa-shield-alt"></i> Privacy</a>
+        <a href="#" style="color: #fff; text-decoration: none;"><i class="fas fa-question-circle"></i> Help</a>
+        <a href="#" style="color: #fff; text-decoration: none;"><i class="fas fa-envelope"></i> Contact</a>
+      </div>
+    </div>
+  </footer>
+</div>
+
+<!-- Notification Container -->
+<div id="notificationContainer"></div>
+
+<script src="js/script.js"></script>
+</body>
+</html><!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>🛡️ Secure AI E-Library 2.0</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Exo+2:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<!-- 3D Background Elements -->
+<div class="floating-shapes">
+  <div class="shape"></div>
+  <div class="shape"></div>
+  <div class="shape"></div>
+  <div class="shape"></div>
+</div>
+
+<!-- Login/Signup Container -->
+<div id="auth-container">
+  <div class="auth-card">
+    <div class="auth-header">
+      <div class="enhanced-logo">
+        <div class="logo-glow"></div>
+        <div class="logo-icon">🧠📚</div>
+      </div>
+      <h1>Secure AI E-Library</h1>
+      <p>Advanced document protection with AI intelligence</p>
+    </div>
+    
+    <!-- Login Form -->
+    <div id="login-form" class="auth-form">
+      <div class="form-group">
+        <label for="login-email">Email or Mobile</label>
+        <input type="text" id="login-email" placeholder="Enter your email or mobile number">
+      </div>
+      
+      <div class="form-group">
+        <label for="login-password">Password</label>
+        <input type="password" id="login-password" placeholder="Enter your password">
+      </div>
+      
+      <button onclick="loginUser()"><i class="fas fa-sign-in-alt"></i> Login</button>
+      
+      <div class="facial-recognition">
+        <h3><i class="fas fa-camera"></i> Facial Recognition</h3>
+        <video id="faceVideo" autoplay muted></video>
+        <div class="face-capture">
+          <button class="face-btn" onclick="startFaceRecognition()"><i class="fas fa-play"></i> Start Camera</button>
+          <button class="face-btn" onclick="captureFace()"><i class="fas fa-camera"></i> Capture & Login</button>
+        </div>
+      </div>
+      
+      <div class="toggle-auth">
+        <p>Don't have an account? <a href="#" onclick="toggleAuth('signup')">Sign Up</a></p>
+        <p><a href="#" onclick="toggleAuth('forgot')">Forgot Password?</a></p>
+      </div>
+    </div>
+    
+    <!-- Signup Form -->
+    <div id="signup-form" class="auth-form" style="display: none;">
+      <div class="form-group">
+        <label for="signup-name">Full Name</label>
+        <input type="text" id="signup-name" placeholder="Enter your full name">
+      </div>
+      
+      <div class="form-group">
+        <label for="signup-email">Email</label>
+        <input type="email" id="signup-email" placeholder="Enter your email">
+      </div>
+      
+      <div class="form-group">
+        <label for="signup-mobile">Mobile Number</label>
+        <input type="tel" id="signup-mobile" placeholder="Enter your mobile number">
+      </div>
+      
+      <div class="form-group">
+        <label for="signup-password">Password</label>
+        <input type="password" id="signup-password" placeholder="Create a strong password">
+      </div>
+      
+      <div class="form-group">
+        <label for="signup-confirm">Confirm Password</label>
+        <input type="password" id="signup-confirm" placeholder="Confirm your password">
+      </div>
+      
+      <button onclick="signupUser()"><i class="fas fa-user-plus"></i> Sign Up</button>
+      
+      <div class="toggle-auth">
+        <p>Already have an account? <a href="#" onclick="toggleAuth('login')">Login</a></p>
+      </div>
+    </div>
+    
+    <!-- Forgot Password Form -->
+    <div id="forgot-form" class="auth-form" style="display: none;">
+      <div class="form-group">
+        <label for="forgot-mobile">Mobile Number</label>
+        <input type="tel" id="forgot-mobile" placeholder="Enter your registered mobile number">
+      </div>
+      
+      <button onclick="sendOTP()"><i class="fas fa-sms"></i> Send OTP</button>
+      
+      <div id="otp-section" style="display: none;">
+        <div class="form-group">
+          <label for="otp-code">Enter OTP</label>
+          <div class="otp-container">
+            <input type="text" class="otp-input" maxlength="1" oninput="moveToNext(this, 1)">
+            <input type="text" class="otp-input" maxlength="1" oninput="moveToNext(this, 2)">
+            <input type="text" class="otp-input" maxlength="1" oninput="moveToNext(this, 3)">
+            <input type="text" class="otp-input" maxlength="1" oninput="moveToNext(this, 4)">
+            <input type="text" class="otp-input" maxlength="1" oninput="moveToNext(this, 5)">
+            <input type="text" class="otp-input" maxlength="1" oninput="moveToNext(this, 6)">
+          </div>
+        </div>
+        
+        <div class="form-group">
+          <label for="new-password">New Password</label>
+          <input type="password" id="new-password" placeholder="Enter new password">
+        </div>
+        
+        <button onclick="resetPassword()"><i class="fas fa-key"></i> Reset Password</button>
+      </div>
+      
+      <div class="toggle-auth">
+        <p>Remember your password? <a href="#" onclick="toggleAuth('login')">Login</a></p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Main App (Hidden until login) -->
+<div id="main-app" style="display: none;">
+  <header>
+    <h1><span class="enhanced-logo"><span class="logo-icon">🧠📚</span></span> Secure AI E-Library 2.0</h1>
+    <nav>
+      <a onclick="navigate('dashboard')"><i class="fas fa-home"></i> Dashboard</a>
+      <a onclick="navigate('encrypt')"><i class="fas fa-lock"></i> Encrypt PDF</a>
+      <a onclick="navigate('decrypt')"><i class="fas fa-unlock"></i> Decrypt PDF</a>
+      <a onclick="navigate('library')"><i class="fas fa-book"></i> Library</a>
+      <a onclick="navigate('ai-tools')"><i class="fas fa-robot"></i> AI Tools</a>
+      <div class="user-info">
+        <div class="avatar" onclick="navigate('profile')">
+          <i class="fas fa-user"></i>
+        </div>
+        <a onclick="logout()"><i class="fas fa-sign-out-alt"></i> Logout</a>
+      </div>
+    </nav>
+    <div id="datetime"></div>
+  </header>
+
+  <main>
+    <!-- Dashboard Section -->
+    <section id="dashboard" class="active card">
+      <h2>AI Library Dashboard</h2>
+      <p>Welcome to your personalized AI-powered library dashboard. Here's an overview of your resources and activities.</p>
+      
+      <div class="dashboard-grid">
+        <div class="dashboard-card" onclick="navigate('encrypt')">
+          <i class="fas fa-lock"></i>
+          <h3>Secure Encryption</h3>
+          <p>Protect your documents with military-grade encryption</p>
+        </div>
+        <div class="dashboard-card" onclick="navigate('decrypt')">
+          <i class="fas fa-unlock"></i>
+          <h3>Quick Access</h3>
+          <p>Instantly decrypt and view your protected files</p>
+        </div>
+        <div class="dashboard-card" onclick="navigate('library')">
+          <i class="fas fa-book-open"></i>
+          <h3>Smart Library</h3>
+          <p>AI-organized collection of your documents</p>
+        </div>
+        <div class="dashboard-card" onclick="navigate('ai-tools')">
+          <i class="fas fa-robot"></i>
+          <h3>AI Assistant</h3>
+          <p>Get insights from your documents with AI</p>
+        </div>
+      </div>
+      
+      <div class="ai-section" style="margin-top: 30px;">
+        <h3><i class="fas fa-chart-line"></i> Usage Analytics</h3>
+        <p>Documents encrypted: <strong id="encryptedCount">0</strong></p>
+        <div class="progress-bar">
+          <div class="progress" id="storageProgress"></div>
+        </div>
+        <p style="text-align: right; font-size: 0.8rem;">Storage: <span id="storageUsed">0</span>MB / 100MB</p>
+      </div>
+    </section>
+
+    <!-- Encrypt Section -->
+    <section id="encrypt" class="card">
+      <h2>Encrypt PDF <span class="security-badge"><i class="fas fa-shield-alt"></i> AES-256</span></h2>
+      <p>Secure your PDF files with advanced encryption. Add tags for better organization.</p>
+      
+      <div class="file-preview" id="encryptPreview" style="display: none;">
+        <div class="file-icon">
+          <i class="fas fa-file-pdf"></i>
+        </div>
+        <div class="file-info">
+          <h4 id="previewFileName">document.pdf</h4>
+          <p id="previewFileSize">0 KB</p>
+        </div>
+      </div>
+      
+      <input type="file" id="fileInput" accept="application/pdf" onchange="previewFile(this, 'encrypt')"/>
+      <input type="password" id="encryptKey" placeholder="Enter encryption password"/>
+      <input type="text" id="fileTag" placeholder="Enter tags (comma separated)"/>
+      
+      <div class="security-level">
+        <span>Security Level:</span>
+        <div class="security-indicator">
+          <div class="security-fill" id="securityLevel"></div>
+        </div>
+        <span>Strong</span>
+      </div>
+      
+      <button onclick="encryptPDF()"><i class="fas fa-lock"></i> Encrypt & Save</button>
+      <p style="margin-top:10px;font-size:0.9rem;">After encryption, you can share files securely via links or messaging apps.</p>
+    </section>
+
+    <!-- Decrypt Section -->
+    <section id="decrypt" class="card">
+      <h2>Decrypt PDF</h2>
+      <p>Access your encrypted PDF files by providing the correct password.</p>
+      
+      <div class="file-preview" id="decryptPreview" style="display: none;">
+        <div class="file-icon">
+          <i class="fas fa-file-pdf"></i>
+        </div>
+        <div class="file-info">
+          <h4 id="decryptFileName">document.enc</h4>
+          <p id="decryptFileSize">0 KB</p>
+        </div>
+      </div>
+      
+      <input type="file" id="encInput" accept=".enc,application/octet-stream" onchange="previewFile(this, 'decrypt')"/>
+      <input type="password" id="decryptKey" placeholder="Enter decryption password"/>
+      <button onclick="decryptPDF()"><i class="fas fa-unlock"></i> Decrypt & View</button>
+      
+      <div class="ai-thinking" id="decryptThinking">
+        <div class="thinking-dots">
+          <div></div><div></div><div></div><div></div>
+        </div>
+        <p>AI is verifying your credentials and decrypting the file...</p>
+      </div>
+      
+      <iframe id="pdfViewer"></iframe>
+    </section>
+
+    <!-- Library Section -->
+    <section id="library" class="card">
+      <h2>Encrypted Library</h2>
+      <p>Your personal collection of encrypted documents, organized with AI assistance.</p>
+      
+      <div class="ai-section">
+        <h3><i class="fas fa-robot"></i> AI Library Assistant</h3>
+        <p>Ask questions about your library or request organization changes.</p>
+        <div class="chat-container" id="libraryChat">
+          <div class="chat-message ai-message">
+            Hello! I'm your library assistant. I can help you find documents, suggest organization improvements, or answer questions about your collection.
+          </div>
+        </div>
+        <div class="chat-input">
+          <input type="text" id="libraryQuery" placeholder="Ask about your library...">
+          <button onclick="askLibraryAssistant()"><i class="fas fa-paper-plane"></i></button>
+        </div>
+      </div>
+      
+      <input type="text" id="searchLib" placeholder="Search files..." oninput="searchLibrary()"/>
+      <div style="display: flex; gap: 10px; margin-top: 15px;">
+        <button style="width: auto;" onclick="sortLibrary('name')">Sort by Name</button>
+        <button style="width: auto;" onclick="sortLibrary('date')">Sort by Date</button>
+        <button style="width: auto;" onclick="aiOrganizeLibrary()">AI Organize</button>
+      </div>
+      <ul id="libraryList"></ul>
+    </section>
+
+    <!-- AI Tools Section -->
+    <section id="ai-tools" class="card">
+      <h2>AI Tools & Enhancements</h2>
+      <p>Leverage advanced AI to get more value from your documents.</p>
+      
+      <div class="ai-section">
+        <h3><i class="fas fa-robot"></i> AI PDF Summarizer</h3>
+        <p>Upload any decrypted PDF and get a comprehensive summary with key insights.</p>
+        
+        <div class="file-preview" id="aiPreview" style="display: none;">
+          <div class="file-icon">
+            <i class="fas fa-file-pdf"></i>
+          </div>
+          <div class="file-info">
+            <h4 id="aiFileName">document.pdf</h4>
+            <p id="aiFileSize">0 KB</p>
+          </div>
+        </div>
+        
+        <input type="file" id="aiPdf" accept="application/pdf" onchange="previewFile(this, 'ai')"/>
+        <button class="ai-btn" onclick="aiSummarize()"><i class="fas fa-magic"></i> Summarize PDF</button>
+        
+        <div class="ai-thinking" id="summarizeThinking">
+          <div class="thinking-dots">
+            <div></div><div></div><div></div><div></div>
+          </div>
+          <p>AI is analyzing your document and generating a summary...</p>
+        </div>
+        
+        <pre id="aiOutput"></pre>
+      </div>
+      
+      <div class="ai-section">
+        <h3><i class="fas fa-brain"></i> AI Content Analyzer</h3>
+        <p>Get detailed insights about document content, themes, and key concepts.</p>
+        <button class="ai-btn" onclick="aiAnalyzeContent()"><i class="fas fa-chart-bar"></i> Analyze Document</button>
+        <div id="contentAnalysis"></div>
+      </div>
+      
+      <div class="ai-section">
+        <h3><i class="fas fa-project-diagram"></i> AI Concept Mapper</h3>
+        <p>Generate visual concept maps from your document's content.</p>
+        <button class="ai-btn" onclick="aiGenerateConceptMap()"><i class="fas fa-sitemap"></i> Generate Concept Map</button>
+        <div id="conceptMap" style="margin-top: 15px; text-align: center;">
+          <!-- Concept map visualization would go here -->
+          <p>Concept map visualization will appear here after generation.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- User Profile Section -->
+    <section id="profile" class="card">
+      <h2><i class="fas fa-user-cog"></i> User Profile & Settings</h2>
+      
+      <div class="ai-section">
+        <h3><i class="fas fa-user-shield"></i> Security Settings</h3>
+        <div style="display: flex; gap: 15px; margin-top: 15px;">
+          <button style="width: auto;" onclick="enableBiometric()"><i class="fas fa-fingerprint"></i> Enable Biometric Auth</button>
+          <button style="width: auto;" onclick="changeMasterPassword()"><i class="fas fa-key"></i> Change Master Password</button>
+        </div>
+      </div>
+      
+      <div class="ai-section">
+        <h3><i class="fas fa-robot"></i> AI Preferences</h3>
+        <p>Customize how AI interacts with your content and makes suggestions.</p>
+        
+        <div style="margin-top: 15px;">
+          <label>
+            <input type="checkbox" id="aiSuggestions" checked> Enable AI content suggestions
+          </label>
+        </div>
+        
+        <div style="margin-top: 10px;">
+          <label>
+            <input type="checkbox" id="autoCategorization" checked> Enable automatic categorization
+          </label>
+        </div>
+        
+        <div style="margin-top: 10px;">
+          <label>
+            <input type="checkbox" id="learningMode" checked> Allow AI to learn from my usage patterns
+          </label>
+        </div>
+      </div>
+      
+      <div class="ai-section">
+        <h3><i class="fas fa-chart-bar"></i> Usage Statistics</h3>
+        <p>Documents in library: <strong id="profileDocCount">0</strong></p>
+        <p>AI tools used: <strong id="aiToolsUsed">0</strong> times</p>
+        <p>Storage used: <strong id="profileStorageUsed">0</strong>MB / 100MB</p>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div style="display: flex; justify-content: space-between; align-items: center;">
+      <div>© 2025 Secure AI E-Library 2.0</div>
+      <div style="display: flex; gap: 15px;">
+        <a href="#" style="color: #fff; text-decoration: none;"><i class="fas fa-shield-alt"></i> Privacy</a>
+        <a href="#" style="color: #fff; text-decoration: none;"><i class="fas fa-question-circle"></i> Help</a>
+        <a href="#" style="color: #fff; text-decoration: none;"><i class="fas fa-envelope"></i> Contact</a>
+      </div>
+    </div>
+  </footer>
+</div>
+
+<!-- Notification Container -->
+<div id="notificationContainer"></div>
+
+<script src="script.js"></script>
+</body>
+</html>
